@@ -62,7 +62,10 @@ async def save_to_linkwarden(url: str) -> tuple:
     coll_id = os.getenv("LINKWARDEN_COLLECTION_ID")
     if coll_id:
         try:
-            payload["collectionId"] = int(coll_id)
+            # Trying both formats for better compatibility
+            coll_int = int(coll_id)
+            payload["collectionId"] = coll_int
+            payload["collection"] = {"id": coll_int}
         except ValueError:
             logger.warning(f"Invalid LINKWARDEN_COLLECTION_ID: {coll_id}. Using default.")
 
