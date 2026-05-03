@@ -58,11 +58,15 @@ async def save_to_linkwarden(url: str) -> tuple:
         "Content-Type": "application/json"
     }
     payload = {"url": url}
-    if COLLECTION_ID:
+    # Get collection ID from environment inside the function to be sure
+    coll_id = os.getenv("LINKWARDEN_COLLECTION_ID")
+    if coll_id:
         try:
-            payload["collectionId"] = int(COLLECTION_ID)
+            payload["collectionId"] = int(coll_id)
         except ValueError:
-            logger.warning(f"Invalid COLLECTION_ID: {COLLECTION_ID}. Using default.")
+            logger.warning(f"Invalid LINKWARDEN_COLLECTION_ID: {coll_id}. Using default.")
+
+    logger.info(f"Enviando para Linkwarden: {payload}")
 
     async with httpx.AsyncClient() as client:
         try:
@@ -92,11 +96,16 @@ async def save_to_linkwarden(url: str) -> tuple:
             return "error", str(e)
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Sends a welcome message."""
+    """Sends a welcome message with configuration info."""
+    coll_id = os.getenv("LINKWARDEN_COLLECTION_ID")
+    coll_info = f"📁 Salvando na Coleção ID: `{coll_id}`" if coll_id else "📁 Salvando em: `Unorganized`"
+    
     await update.message.reply_text(
-        "👋 Olá! Eu sou o seu bot do Linkwarden.\n\n"
+        f"👋 Olá! Eu sou o **WardenBot**.\n\n"
+        f"{coll_info}\n\n"
         "Me mande links (um ou vários) e eu os salvarei para você!\n"
-        "Você também pode enviar mensagens com texto e links misturados."
+        "Você também pode enviar mensagens com texto e links misturados.",
+        parse_mode="Markdown"
     )
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
