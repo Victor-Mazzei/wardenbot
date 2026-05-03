@@ -1,4 +1,4 @@
-# Telegram Linkwarden Bot
+# WardenBot 🛡️🤖
 
 Este bot permite que você salve links no seu Linkwarden diretamente pelo Telegram.
 
