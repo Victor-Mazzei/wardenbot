@@ -183,5 +183,9 @@ if __name__ == '__main__':
     application.add_handler(start_handler)
     application.add_handler(msg_handler)
     
-    print("🚀 Bot iniciado e aguardando mensagens...")
+    print(f"🚀 Bot iniciado e aguardando mensagens...")
+    if COLLECTION_ID:
+        print(f"📁 Usando Coleção ID: {COLLECTION_ID}")
+    else:
+        print("📁 Nenhuma coleção definida. Usando 'Unorganized'.")
     application.run_polling()
