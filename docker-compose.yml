@@ -1,0 +1,12 @@
+services:
+  linktelbot:
+    build: .
+    container_name: linktelbot
+    restart: unless-stopped
+    env_file:
+      - .env
+    # Alternatively, you can specify environment variables directly:
+    # environment:
+    #   - TELEGRAM_TOKEN=your_token
+    #   - LINKWARDEN_URL=https://cloud.linkwarden.app
+    #   - LINKWARDEN_TOKEN=your_token
